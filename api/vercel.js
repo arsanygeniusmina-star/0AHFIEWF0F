@@ -6,7 +6,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ message: "Method not allowed." });
   }
   const authorization = req.headers.authorization || "";
-  if (!/^Bearer\\s+\\S+$/i.test(authorization)) {
+  if (!/^Bearer\s+\S+$/i.test(authorization)) {
     return res.status(401).json({ message: "Add your Vercel API token in Project Atlas Settings." });
   }
   const teamId = typeof req.query.teamId === "string" ? req.query.teamId : "";
