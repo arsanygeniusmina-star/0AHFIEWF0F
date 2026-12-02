@@ -11,7 +11,7 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ message: "Enter a valid GitHub username in Settings." });
   }
   const authorization = req.headers.authorization || "";
-  if (includePrivate && !/^Bearer\\s+\\S+$/i.test(authorization)) {
+  if (includePrivate && !/^Bearer\s+\S+$/i.test(authorization)) {
     return res.status(401).json({ message: "Add your GitHub read-only token in Project Atlas Settings." });
   }
   const upstreamUrl = includePrivate
