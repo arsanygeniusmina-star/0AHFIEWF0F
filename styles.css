@@ -318,3 +318,13 @@ body{
 .project-card h3{font-size:15px}
 .card-head{margin-bottom:15px}
 @media(max-width:620px){.card-art{height:160px}}
+
+
+/* Independent visibility controls for provider access tokens. */
+.token-input-wrap{position:relative;display:flex;align-items:center;width:100%}
+.token-input-wrap input{padding-right:48px!important}
+.token-visibility-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:34px;height:32px;padding:0;border:1px solid rgba(174,207,249,.1);border-radius:8px;background:rgba(255,255,255,.035);color:#92b6a4;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.token-visibility-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.token-visibility-toggle:hover{background:rgba(111,222,174,.12);border-color:rgba(133,231,185,.28);color:#dfffee}
+.token-visibility-toggle:active{transform:translateY(-50%) scale(.94)}
+.token-visibility-toggle:focus-visible{outline:2px solid rgba(133,234,191,.7);outline-offset:2px}
