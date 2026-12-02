@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Arsear Project Atlas",
+  "short_name": "Project Atlas",
+  "version": "1.0.0",
+  "description": "A live liquid-glass gallery for your Vercel projects and GitHub repositories.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "https://api.vercel.com/*",
+    "https://api.github.com/*"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Arsear Project Atlas"
+  }
+}
