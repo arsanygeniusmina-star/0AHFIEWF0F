@@ -269,8 +269,23 @@
     notice.innerHTML = "";
   }
 
+  const IS_EXTENSION_CONTEXT = location.protocol === "chrome-extension:";
+
   async function fetchJSON(url, headers = {}) {
-    const response = await fetch(url, { method: "GET", headers, cache: "no-store" });
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+    let response;
+    try {
+      response = await fetch(url, {
+        method: "GET", headers, cache: "no-store", signal: controller.signal
+      });
+    } catch (error) {
+      if (error?.name === "AbortError") throw new Error("The connection timed out after 15 seconds. Check your connection and retry.");
+      if (error instanceof TypeError) throw new Error("The browser could not reach the provider. The request may have been blocked by network or cross-origin settings.");
+      throw error;
+    } finally {
+      window.clearTimeout(timeoutId);
+    }
     let body;
     try { body = await response.json(); } catch { body = {}; }
     if (!response.ok) {
@@ -290,7 +305,11 @@
     }
     const params = new URLSearchParams({ limit: "100" });
     if (state.settings.vercelTeamId.trim()) params.set("teamId", state.settings.vercelTeamId.trim());
-    const data = await fetchJSON("https://api.vercel.com/v9/projects?" + params.toString(), {
+    if (state.settings.vercelTeamSlug.trim()) params.set("slug", state.settings.vercelTeamSlug.trim());
+    const endpoint = IS_EXTENSION_CONTEXT
+      ? "https://api.vercel.com/v9/projects?" + params.toString()
+      : "/api/vercel?" + params.toString();
+    const data = await fetchJSON(endpoint, {
       Authorization: "Bearer " + token,
       Accept: "application/json"
     });
@@ -326,9 +345,11 @@
     const username = String(state.settings.githubUsername || "arsanygeniusmina-star").trim();
     const token = String(state.settings.githubToken || "").trim();
     if (!username) throw new Error("Enter a GitHub username in Settings.");
-    const endpoint = token
-      ? "https://api.github.com/user/repos?per_page=100&sort=updated&affiliation=owner,collaborator,organization_member"
-      : "https://api.github.com/users/" + encodeURIComponent(username) + "/repos?per_page=100&sort=updated&type=owner";
+    const publicEndpoint = "https://api.github.com/users/" + encodeURIComponent(username) + "/repos?per_page=100&sort=updated&type=owner";
+    const privateEndpoint = "https://api.github.com/user/repos?per_page=100&sort=updated&affiliation=owner,collaborator,organization_member";
+    const endpoint = IS_EXTENSION_CONTEXT
+      ? (token ? privateEndpoint : publicEndpoint)
+      : "/api/github?username=" + encodeURIComponent(username) + "&private=" + (token ? "1" : "0");
     const headers = {
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28"
