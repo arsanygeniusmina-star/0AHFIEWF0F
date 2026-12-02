@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c16">
+  <meta name="description" content="Arsear Project Atlas — your Vercel projects and GitHub repositories, together.">
+  <title>Project Atlas — Arsear</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230b1424'/%3E%3Cpath d='M32 10 54 50H10Z' fill='none' stroke='%2378e7ff' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='37' r='5' fill='%23b9a4ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+  <div class="grain"></div>
+
+  <div class="app-shell">
+    <header class="topbar glass">
+      <a class="brand" href="#" aria-label="Project Atlas home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy">
+          <strong>ARSEAR<span class="brand-dot">.</span></strong>
+          <small>PROJECT ATLAS</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Project collections">
+        <button class="nav-tab active" data-view="vercel" type="button">
+          <span class="nav-symbol vercel-symbol">▲</span>
+          <span>Vercel projects</span>
+          <span class="nav-count" id="vercel-nav-count">—</span>
+        </button>
+        <button class="nav-tab" data-view="github" type="button">
+          <span class="nav-symbol github-symbol">◉</span>
+          <span>GitHub repositories</span>
+          <span class="nav-count" id="github-nav-count">—</span>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <span class="connection-indicator" id="connection-indicator"><i></i><span>Local mode</span></span>
+        <button class="icon-button" id="settings-button" type="button" aria-label="Settings" title="Settings">⚙</button>
+        <button class="sync-button" id="sync-button" type="button"><span class="sync-icon">↻</span><span>Sync now</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span>YOUR DIGITAL UNIVERSE</span><span class="eyebrow-live">LIVE WORKSPACE</span></div>
+          <h1 id="hero-title">Your work.<br><span>One universe.</span></h1>
+          <p id="hero-description">Every build, every idea, every repository — gathered into one place.</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="add-button" type="button"><span>＋</span> Add to gallery</button>
+            <button class="quiet-button" id="manage-button" type="button">Manage connections <span>↗</span></button>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="orbit orbit-c"></div>
+          <div class="core-glass"><div class="core-inner"><span>A</span></div></div>
+          <div class="float-chip chip-top"><i></i> LIVE SYNC</div>
+          <div class="float-chip chip-bottom"><span>✦</span> CREATIVE SYSTEM</div>
+          <div class="orbit-dot dot-a"></div>
+          <div class="orbit-dot dot-b"></div>
+        </div>
+      </section>
+
+      <section class="stats-row" aria-label="Gallery overview">
+        <article class="stat-card glass">
+          <span class="stat-label">VERCEL PROJECTS</span>
+          <strong id="stat-vercel">—</strong>
+          <span class="stat-foot"><i class="stat-pip cyan"></i> Deployment workspace</span>
+        </article>
+        <article class="stat-card glass">
+          <span class="stat-label">GITHUB REPOSITORIES</span>
+          <strong id="stat-github">—</strong>
+          <span class="stat-foot"><i class="stat-pip violet"></i> Source collections</span>
+        </article>
+        <article class="stat-card glass">
+          <span class="stat-label">CUSTOM ENTRIES</span>
+          <strong id="stat-custom">0</strong>
+          <span class="stat-foot"><i class="stat-pip mint"></i> Added by you</span>
+        </article>
+        <article class="stat-card glass stat-last">
+          <span class="stat-label">LAST SYNC</span>
+          <strong class="stat-sync-time" id="stat-sync">Not yet</strong>
+          <span class="stat-foot"><i class="stat-pip"></i> <span id="stat-sync-detail">Waiting for first refresh</span></span>
+        </article>
+      </section>
+
+      <section class="gallery-section">
+        <div class="section-heading">
+          <div>
+            <div class="section-overline" id="section-overline">VERCEL / WORKSPACE</div>
+            <h2 id="section-title">Your projects <span class="heading-count" id="heading-count">0</span></h2>
+            <p id="section-subtitle">Your deployed work, connected directly to Vercel.</p>
+          </div>
+          <div class="view-controls">
+            <button class="view-toggle active" data-layout="grid" type="button" aria-label="Grid view" title="Grid view">▦</button>
+            <button class="view-toggle" data-layout="list" type="button" aria-label="List view" title="List view">☷</button>
+          </div>
+        </div>
+
+        <div class="toolbar glass">
+          <label class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="search-input" type="search" placeholder="Search your projects..." autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="toolbar-right">
+            <label class="filter-wrap">
+              <span>FILTER</span>
+              <select id="filter-select" aria-label="Filter gallery">
+                <option value="all">Everything</option>
+                <option value="private">Private</option>
+                <option value="public">Public</option>
+                <option value="custom">Custom entries</option>
+              </select>
+            </label>
+            <label class="filter-wrap sort-wrap">
+              <span>SORT</span>
+              <select id="sort-select" aria-label="Sort gallery">
+                <option value="updated">Recently updated</option>
+                <option value="name">Name A–Z</option>
+                <option value="created">Recently created</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="notice glass" id="source-notice" hidden></div>
+        <div class="gallery-meta">
+          <span id="result-summary">Showing your connected creations</span>
+          <span id="sync-label">SYNC: READY</span>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+          <div class="loading-card glass"><div class="skeleton-mark"></div><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+          <div class="loading-card glass"><div class="skeleton-mark"></div><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+          <div class="loading-card glass"><div class="skeleton-mark"></div><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+        </div>
+        <div class="empty-state glass" id="empty-state" hidden>
+          <div class="empty-orb">✦</div>
+          <h3 id="empty-title">Your gallery is waiting</h3>
+          <p id="empty-description">Connect a source or add your first project card.</p>
+          <button class="primary-button" id="empty-action" type="button">Open settings</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-brand"><span class="footer-mark">A</span><span>PROJECT ATLAS <small>BY ARSEAR</small></span></div>
+        <span class="footer-note">BUILT FOR IDEAS THAT SHIP <i>✦</i></span>
+        <span class="footer-version">V1.0.0 · MANIFEST V3</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
