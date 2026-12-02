@@ -264,3 +264,57 @@ body{
 .empty-orb{background:linear-gradient(145deg,rgba(114,222,174,.15),rgba(255,172,111,.11));border-color:rgba(148,240,197,.2);color:#a9f3d0;box-shadow:0 0 35px rgba(73,173,126,.1)}
 .footer-mark{border-color:rgba(120,230,176,.2);background:rgba(90,190,140,.08);color:#a9f1ce}
 .toast{border-color:rgba(143,230,190,.2)}
+
+
+/* Infinite Gallery — visual tiles inspired by the selected creative-gallery concept. */
+:root{--cyan:#8de8bd;--blue:#78d7aa;--violet:#ffb77f;--mint:#a0f2c8}
+.brand-copy small{color:#93ad9d}
+.hero-copy h1 span{background:linear-gradient(100deg,#f3fff8 0%,#8be7b8 44%,#ffc18f 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.project-grid{grid-auto-flow:row dense;grid-auto-rows:auto}
+.project-card{padding:12px;overflow:hidden}
+.card-art{
+  position:relative;height:174px;margin:-12px -12px 17px;overflow:hidden;isolation:isolate;
+  border-bottom:1px solid rgba(182,239,206,.13);
+  background:
+    radial-gradient(ellipse at 50% 110%,rgba(50,150,105,.26),transparent 55%),
+    linear-gradient(135deg,#142b25,#0c1418 67%,#1a211a);
+}
+.card-art:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 72% 28%,rgba(123,239,182,.18),transparent 33%),radial-gradient(circle at 20% 100%,rgba(255,161,94,.14),transparent 45%)}
+.art-kicker,.art-index,.art-caption{position:absolute;z-index:3;font-size:7px;font-weight:850;letter-spacing:.2em;color:rgba(228,255,238,.64)}
+.art-kicker{left:16px;top:14px}
+.art-index{right:15px;top:12px;font-size:9px;color:rgba(221,245,230,.45)}
+.art-caption{left:16px;bottom:13px;color:rgba(211,243,220,.59);font-size:6px}
+.art-grid-lines{position:absolute;inset:0;opacity:.25;background-image:linear-gradient(rgba(181,241,206,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(181,241,206,.18) 1px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(transparent,#000 25%,#000 80%,transparent)}
+.art-sphere{position:absolute;width:112px;height:112px;left:50%;top:52%;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 31% 27%,#effff3 0%,#9de8bd 8%,#4e9d7b 27%,#17392f 52%,#091412 72%);box-shadow:inset -18px -15px 30px rgba(0,0,0,.65),inset 9px 7px 20px rgba(226,255,235,.36),0 0 35px rgba(102,231,163,.3)}
+.art-ring{position:absolute;width:180px;height:65px;left:50%;top:53%;translate:-50% -50%;border:1px solid rgba(195,255,214,.66);border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 14px rgba(135,236,173,.23),inset 0 0 12px rgba(135,236,173,.12)}
+.art-object{position:absolute;width:56px;height:56px;left:50%;top:52%;translate:-50% -50%;display:grid;place-items:center;border:1px solid rgba(220,255,232,.55);border-radius:17px;background:linear-gradient(145deg,rgba(223,255,236,.27),rgba(72,150,108,.12));box-shadow:inset 0 1px rgba(255,255,255,.48),0 12px 28px rgba(0,0,0,.35);backdrop-filter:blur(12px);transform:rotate(32deg)}
+.art-object span{font-size:17px;font-weight:850;color:#e8fff0;transform:rotate(-32deg);text-shadow:0 0 16px rgba(133,241,181,.7)}
+.art-star{position:absolute;right:23%;bottom:25%;font-size:17px;color:#ffbd88;text-shadow:0 0 15px rgba(255,171,113,.8)}
+.art-planet{background:radial-gradient(ellipse at 50% 110%,#a65331 0,transparent 48%),linear-gradient(140deg,#241e22,#101719 70%)}
+.art-planet .art-sphere{background:radial-gradient(circle at 32% 28%,#ffe0b2 0%,#e5905a 15%,#914a39 42%,#391e26 72%,#140e16 100%);box-shadow:inset -18px -15px 30px rgba(0,0,0,.7),0 0 35px rgba(255,143,91,.3)}
+.art-planet .art-ring{border-color:rgba(255,194,139,.68)}
+.art-glass{background:radial-gradient(ellipse at 50% 90%,rgba(68,172,133,.26),transparent 55%),linear-gradient(140deg,#12251f,#111522)}
+.art-glass .art-sphere{width:125px;height:125px;background:radial-gradient(circle at 30% 25%,#fff 0%,#c0ffe0 5%,#6bd3aa 20%,#327c75 42%,#173c3d 65%,#0a151b 100%);filter:saturate(.8)}
+.art-orbit{background:radial-gradient(ellipse at 50% 50%,rgba(255,174,112,.17),transparent 45%),linear-gradient(140deg,#171e1b,#0a1114)}
+.art-orbit .art-ring{width:215px;height:92px;border-color:rgba(255,190,137,.78);transform:rotate(38deg)}
+.art-orbit .art-sphere{width:72px;height:72px;background:radial-gradient(circle at 30% 25%,#ffe1bd,#df945d 17%,#713e33 55%,#16171b 100%)}
+.art-avatar{background:radial-gradient(ellipse at 50% 70%,rgba(95,197,144,.3),transparent 45%),linear-gradient(140deg,#1c2520,#0b1115)}
+.art-avatar .art-object{width:77px;height:100px;border-radius:48% 48% 19px 19px;transform:rotate(0);background:radial-gradient(circle at 50% 29%,#d4f6df 0 17%,transparent 18%),linear-gradient(180deg,rgba(111,216,155,.7),rgba(43,91,77,.25));clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.art-avatar .art-object span{font-size:12px;transform:none}
+.art-avatar .art-sphere{width:145px;height:145px;opacity:.25}
+.art-terrain{background:linear-gradient(180deg,#122923 0%,#1b3a2c 55%,#5e5a3b 100%)}
+.art-terrain:before{background:repeating-radial-gradient(ellipse at 47% 105%,transparent 0 9px,rgba(210,241,180,.19) 10px 11px,transparent 12px 18px)}
+.art-terrain .art-grid-lines{opacity:.11}
+.art-terrain .art-sphere{width:150px;height:80px;border-radius:50% 50% 12px 12px;background:linear-gradient(180deg,#8ac5a0,#294c39 65%,#192a22);filter:blur(1px)}
+.art-matrix{background:linear-gradient(135deg,#101b1a,#101b21)}
+.art-matrix .art-grid-lines{opacity:.65;background-size:13px 13px;background-image:linear-gradient(rgba(119,236,178,.19) 1px,transparent 1px),linear-gradient(90deg,rgba(119,236,178,.19) 1px,transparent 1px)}
+.art-matrix .art-sphere{width:90px;height:90px;background:radial-gradient(circle at 35% 30%,#c0ffdc,#48b88c 18%,#155441 52%,#06140f 75%);box-shadow:0 0 32px rgba(74,213,145,.28)}
+.art-portal{background:radial-gradient(ellipse at 50% 50%,rgba(115,221,162,.2),transparent 45%),linear-gradient(135deg,#101c18,#10131a)}
+.art-portal .art-ring{width:106px;height:136px;border-width:3px;transform:rotate(18deg);box-shadow:0 0 24px rgba(142,242,181,.22),inset 0 0 22px rgba(142,242,181,.19)}
+.art-portal .art-sphere{width:53px;height:53px;opacity:.65}
+.art-wave{background:linear-gradient(140deg,#172521,#10141a)}
+.art-wave .art-ring{width:230px;height:45px;transform:rotate(-8deg);border-color:rgba(255,184,131,.73);box-shadow:0 0 20px rgba(255,173,121,.18)}
+.art-wave .art-sphere{width:70px;height:70px;background:radial-gradient(circle at 35% 25%,#f1fff7,#84d8a9 16%,#326c54 50%,#0d1915 78%)}
+.project-card h3{font-size:15px}
+.card-head{margin-bottom:15px}
+@media(max-width:620px){.card-art{height:160px}}
