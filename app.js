@@ -439,19 +439,32 @@
         <div><div class="modal-kicker">CONNECTION CONTROL</div><h3>Project Atlas settings</h3><p>Connect your accounts and control your private gallery.</p></div>
         <button class="close-modal" type="button" aria-label="Close">×</button>
       </div>
-      <div class="form-field full"><label for="setting-vercel-token">VERCEL API TOKEN</label><input id="setting-vercel-token" type="password" autocomplete="off" placeholder="Paste a read-only Vercel token" value="${escapeHTML(state.settings.vercelToken)}"><span class="form-help">Create a token from <a class="modal-link" href="https://vercel.com/account/tokens" target="_blank" rel="noopener">Vercel Account Tokens ↗</a>. Choose the Arsear team and read-only access where available.</span></div>
+      <div class="form-field full"><label for="setting-vercel-token">VERCEL API TOKEN</label><div class="token-input-wrap"><input id="setting-vercel-token" type="password" autocomplete="off" placeholder="Paste a read-only Vercel token" value="${escapeHTML(state.settings.vercelToken)}"><button class="token-visibility-toggle" type="button" data-token-toggle="vercel" aria-label="Show Vercel token" title="Show Vercel token"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><span class="form-help">Create a token from <a class="modal-link" href="https://vercel.com/account/tokens" target="_blank" rel="noopener">Vercel Account Tokens ↗</a>. Choose the Arsear team and read-only access where available.</span></div>
       <div class="form-grid">
         <div class="form-field"><label for="setting-team-id">VERCEL TEAM ID</label><input id="setting-team-id" value="${escapeHTML(state.settings.vercelTeamId)}" spellcheck="false"></div>
         <div class="form-field"><label for="setting-team-slug">VERCEL TEAM SLUG</label><input id="setting-team-slug" value="${escapeHTML(state.settings.vercelTeamSlug)}"></div>
       </div>
       <div class="form-field full"><label for="setting-github-user">GITHUB USERNAME</label><input id="setting-github-user" value="${escapeHTML(state.settings.githubUsername)}" spellcheck="false"></div>
-      <div class="form-field full"><label for="setting-github-token">GITHUB READ-ONLY TOKEN (OPTIONAL)</label><input id="setting-github-token" type="password" autocomplete="off" placeholder="Only needed for private repositories" value="${escapeHTML(state.settings.githubToken)}"><span class="form-help">For a fine-grained token, select the repositories and grant Metadata: read-only. <a class="modal-link" href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">Create GitHub token ↗</a></span></div>
+      <div class="form-field full"><label for="setting-github-token">GITHUB READ-ONLY TOKEN (OPTIONAL)</label><div class="token-input-wrap"><input id="setting-github-token" type="password" autocomplete="off" placeholder="Only needed for private repositories" value="${escapeHTML(state.settings.githubToken)}"><button class="token-visibility-toggle" type="button" data-token-toggle="github" aria-label="Show GitHub token" title="Show GitHub token"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><span class="form-help">For a fine-grained token, select the repositories and grant Metadata: read-only. <a class="modal-link" href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">Create GitHub token ↗</a></span></div>
       <div class="form-field"><label for="setting-refresh">AUTO-REFRESH</label><select id="setting-refresh"><option value="2" ${state.settings.refreshMinutes === 2 ? "selected" : ""}>Every 2 minutes</option><option value="5" ${state.settings.refreshMinutes === 5 ? "selected" : ""}>Every 5 minutes</option><option value="15" ${state.settings.refreshMinutes === 15 ? "selected" : ""}>Every 15 minutes</option><option value="0" ${state.settings.refreshMinutes === 0 ? "selected" : ""}>Off</option></select></div>
       <div class="privacy-note"><strong>Privacy by design.</strong> Tokens are saved in this browser's local storage and used only for direct requests to Vercel and GitHub. They are not uploaded to the Project Atlas hosting server.</div>
       <div class="modal-head" style="margin:23px 0 8px"><div><div class="modal-kicker">GALLERY CLEANUP</div><h3 style="font-size:15px">Hidden cards</h3></div></div>
       <div class="hidden-list">${hiddenHTML}</div>
       <div class="modal-actions"><button class="secondary-button" id="cancel-settings" type="button">Close</button><button class="primary-button" id="save-settings" type="button">Save & sync</button></div>
     `);
+    const eyeOpen = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const eyeClosed = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16.8 16.8 0 0 1-3.1 3.9M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+    $("[data-token-toggle]").forEach((button) => button.addEventListener("click", () => {
+      const provider = button.dataset.tokenToggle;
+      const input = $("#setting-" + provider + "-token");
+      if (!input) return;
+      const reveal = input.type === "password";
+      input.type = reveal ? "text" : "password";
+      const label = (reveal ? "Hide " : "Show ") + (provider === "vercel" ? "Vercel" : "GitHub") + " token";
+      button.setAttribute("aria-label", label);
+      button.title = label;
+      button.innerHTML = reveal ? eyeClosed : eyeOpen;
+    }));
     $("#cancel-settings").addEventListener("click", closeModal);
     $("#save-settings").addEventListener("click", async () => {
       state.settings.vercelToken = $("#setting-vercel-token").value.trim();
