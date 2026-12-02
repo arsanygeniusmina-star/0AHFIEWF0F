@@ -59,7 +59,7 @@ No database, paid API, external UI framework, analytics, or image/video generati
 - `index.html` — dashboard shell and Vercel static entry point
 - `styles.css` — liquid-glass design system, motion, responsive layouts
 - `app.js` — live API integration and gallery interactions
-- `background.js` — toolbar action opens the dashboard
+- `background.js` — toolbar action opens the dashboard\n- `api/vercel.js` and `api/github.js` — same-origin API pass-through for the hosted website
 
 ## Privacy note
 
