@@ -489,10 +489,11 @@
       const url = cleanURL(rawURL);
       if (!title) return toast("Give your project a name first.", "error");
       if (!url) return toast("Enter a valid http or https project URL.", "error");
+      const collection = $("#add-collection").value;
       state.manualItems.unshift({
         id: "manual:" + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36)),
         source: "manual",
-        collection: $("#add-collection").value,
+        collection,
         title,
         description: $("#add-description").value.trim() || "A creation added to your personal gallery.",
         url,
@@ -502,7 +503,7 @@
       });
       await saveState();
       closeModal();
-      view = $("#add-collection")?.value || view;
+      view = collection;
       render();
       toast("Your new card is in the gallery.");
     });
@@ -563,6 +564,25 @@
     $("#search-input").addEventListener("input", (event) => { query = event.target.value; render(); });
     $("#filter-select").addEventListener("change", (event) => { filter = event.target.value; render(); });
     $("#sort-select").addEventListener("change", (event) => { sort = event.target.value; render(); });
+    $("#project-grid").addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      const card = event.target.closest(".project-card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width;
+      const py = (event.clientY - rect.top) / rect.height;
+      card.style.setProperty("--tilt-x", ((px - 0.5) * 7).toFixed(2) + "deg");
+      card.style.setProperty("--tilt-y", ((0.5 - py) * 6).toFixed(2) + "deg");
+      card.classList.add("tilting");
+    });
+    $("#project-grid").addEventListener("pointerout", (event) => {
+      const card = event.target.closest(".project-card");
+      if (card && !card.contains(event.relatedTarget)) {
+        card.classList.remove("tilting");
+        card.style.removeProperty("--tilt-x");
+        card.style.removeProperty("--tilt-y");
+      }
+    });
     $("#project-grid").addEventListener("click", (event) => {
       const target = event.target.closest("button");
       if (!target) return;
