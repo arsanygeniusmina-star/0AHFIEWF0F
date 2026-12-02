@@ -214,3 +214,53 @@ main{padding:72px 7px 32px}
 @media(max-width:850px){.topbar{height:auto;min-height:74px;flex-wrap:wrap;padding:13px 15px}.brand{order:0}.main-nav{order:2;width:100%;justify-content:center}.top-actions{order:1;margin-left:auto}.connection-indicator{display:none}main{padding-top:48px}.hero-section{padding:0 10px 28px;min-height:280px}.hero-visual{width:270px;transform:scale(.82);transform-origin:center right;margin-right:-10px}.stats-row{margin:0 6px 48px;grid-template-columns:repeat(2,1fr)}.gallery-section{padding:0 6px}}
 @media(max-width:620px){.app-shell{width:calc(100% - 22px)}.topbar{margin-top:11px;border-radius:17px}.brand-copy strong{font-size:10px}.brand-copy small{font-size:7px}.top-actions{gap:7px}.sync-button{padding:10px 11px;font-size:9px}.icon-button{width:34px;height:34px}.main-nav{gap:4px}.nav-tab{flex:1;justify-content:center;padding:10px 7px;font-size:9px;gap:6px}.nav-tab .nav-count{display:none}.hero-section{min-height:250px;padding:0 4px 25px}.hero-copy{max-width:100%}.hero-copy h1{font-size:47px}.hero-copy p{font-size:12px;max-width:350px}.hero-visual{position:absolute;right:-62px;top:2px;opacity:.5;transform:scale(.68);transform-origin:top right}.hero-copy{z-index:3}.hero-actions{gap:12px}.hero-actions .primary-button{font-size:9px;padding:11px 13px}.quiet-button{font-size:9px}.stats-row{gap:8px;margin:0 0 42px}.stat-card{min-height:100px;padding:14px}.stat-card strong{font-size:24px}.stat-label{font-size:7px}.stat-foot{font-size:8px}.stat-sync-time{font-size:16px!important}.section-heading h2{font-size:24px}.section-heading p{font-size:9px}.toolbar{align-items:stretch;flex-direction:column;padding:12px}.search-box{max-width:none;min-height:25px}.toolbar-right{justify-content:space-between;gap:8px}.filter-wrap{gap:5px}.filter-wrap select{max-width:125px;font-size:8px}.project-grid{grid-template-columns:1fr}.list-layout .project-card{display:flex;flex-wrap:wrap;gap:10px}.list-layout .card-head{display:flex;width:100%;align-items:center;justify-content:space-between}.list-layout .project-card h3{margin:0}.list-layout .card-description{width:100%;margin:0;min-height:0}.list-layout .card-meta{width:100%;justify-content:flex-start}.list-layout .card-footer{width:100%;margin:0;justify-content:space-between}.footer{padding-inline:3px;font-size:7px;gap:8px}.footer-note{display:none}.modal{padding:19px}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.toast-stack{right:11px;bottom:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Infinite Gallery direction: obsidian surfaces, living mint light and a warm amber signal. */
+:root{
+  --cyan:#86ebca;
+  --blue:#70d8b5;
+  --violet:#ffb477;
+  --mint:#8cf0cd;
+  --line:rgba(169,232,211,.13);
+  --line-bright:rgba(139,239,201,.34);
+}
+body{
+  background:
+    radial-gradient(ellipse at 48% -22%,rgba(30,81,68,.35) 0,transparent 47%),
+    radial-gradient(ellipse at 100% 55%,rgba(107,64,34,.12) 0,transparent 35%),
+    linear-gradient(145deg,#070d0d 0%,#0a1113 52%,#090d11 100%);
+}
+.ambient-one{background:#237d63;opacity:.13}
+.ambient-two{background:#b76c32;opacity:.11}
+.ambient-three{background:#1b816c;opacity:.12}
+.brand-mark{background:linear-gradient(145deg,rgba(119,236,194,.18),rgba(238,160,93,.1));border-color:rgba(150,240,204,.27);box-shadow:0 0 28px rgba(83,218,166,.12),inset 0 1px rgba(255,255,255,.18)}
+.brand-mark span{background:linear-gradient(180deg,#e5fff2,#69d8aa)}
+.nav-tab.active{background:linear-gradient(125deg,rgba(102,221,173,.16),rgba(237,164,102,.11));box-shadow:inset 0 0 0 1px rgba(140,231,190,.17),0 4px 16px rgba(0,0,0,.17)}
+.sync-button,.primary-button{border-color:rgba(133,234,191,.32);background:linear-gradient(115deg,rgba(41,139,104,.96),rgba(95,130,87,.95));box-shadow:0 8px 25px rgba(37,139,101,.2),inset 0 1px rgba(255,255,255,.28)}
+.sync-button:hover,.primary-button:hover{box-shadow:0 12px 32px rgba(41,155,111,.26),inset 0 1px rgba(255,255,255,.32)}
+.hero-copy h1 span{background:linear-gradient(100deg,#f0fff7 2%,#8be9c4 43%,#ffd0a4 91%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-visual .orbit-a{border-color:rgba(132,235,193,.32)}
+.hero-visual .orbit-b{border-color:rgba(255,181,119,.23)}
+.core-glass{background:linear-gradient(145deg,rgba(157,242,201,.2),rgba(94,151,114,.13) 50%,rgba(25,52,43,.25));border-color:rgba(182,255,218,.38);box-shadow:0 0 50px rgba(83,220,159,.18),0 20px 55px rgba(0,0,0,.4),inset 0 2px rgba(255,255,255,.35),inset 0 -18px 30px rgba(40,135,91,.14)}
+.core-inner{border-color:rgba(186,255,220,.48);box-shadow:inset 0 1px rgba(255,255,255,.32),0 0 25px rgba(97,231,175,.16)}
+.core-inner span{background:linear-gradient(145deg,#fff,#8df0c4 65%,#ffbd85);background-clip:text;-webkit-background-clip:text;color:transparent}
+.orbit-dot{background:#8cf0c7;box-shadow:0 0 18px #67dfa9}
+.dot-b{background:#ffb477;box-shadow:0 0 15px #ffae70}
+.chip-top i{background:#69e2ad;box-shadow:0 0 9px #69e2ad}
+.chip-bottom span{color:#ffc18e}
+.stat-card:after{background:radial-gradient(circle,rgba(127,231,185,.13),transparent 70%)}
+.project-card{
+  border-color:rgba(174,225,203,.12);
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.project-card:before{background:radial-gradient(circle at 90% 8%,var(--card-glow,rgba(84,196,255,.12)),transparent 42%)}
+.project-card:hover{border-color:rgba(139,233,190,.3);box-shadow:0 23px 46px rgba(0,0,0,.25),0 0 30px rgba(68,191,132,.08),inset 0 1px rgba(255,255,255,.08)}
+.project-card.tilting:hover{transform:perspective(1000px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(-5px)}
+.open-link{color:#9eebc9}
+.open-link:hover{color:#fff}
+.card-tool:hover{background:rgba(111,222,174,.1);border-color:rgba(133,231,185,.25);color:#dfffee}
+.empty-orb{background:linear-gradient(145deg,rgba(114,222,174,.15),rgba(255,172,111,.11));border-color:rgba(148,240,197,.2);color:#a9f3d0;box-shadow:0 0 35px rgba(73,173,126,.1)}
+.footer-mark{border-color:rgba(120,230,176,.2);background:rgba(90,190,140,.08);color:#a9f1ce}
+.toast{border-color:rgba(143,230,190,.2)}
