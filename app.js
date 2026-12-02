@@ -170,8 +170,23 @@
     const openLabel = item.source === "github" ? "View repository" : "Open project";
     const detail = item.source === "github" ? (item.fullName || "GitHub repository") : item.source === "manual" ? "Personal gallery entry" : "Vercel workspace";
     const mark = initials(item.title);
+    const artVariants = ["planet", "glass", "orbit", "avatar", "terrain", "matrix", "portal", "wave"];
+    const artHash = Array.from(String(item.id || item.title)).reduce((total, char) => (total * 31 + char.charCodeAt(0)) >>> 0, 7);
+    const art = artVariants[artHash % artVariants.length];
+    const artNumber = String(index + 1).padStart(2, "0");
+    const artLabel = item.source === "github" ? "SOURCE / OBJECT" : item.source === "manual" ? "PERSONAL / PIECE" : "LIVE / EXPERIENCE";
     return `
       <article class="project-card" data-id="${escapeHTML(item.id)}" style="--card-accent:var(--${color});--card-glow:${color === "violet" ? "rgba(163,135,255,.14)" : color === "mint" ? "rgba(110,228,188,.12)" : "rgba(84,196,255,.13)"};--mark-a:${color === "violet" ? "rgba(155,130,255,.23)" : color === "mint" ? "rgba(104,223,183,.20)" : "rgba(89,194,239,.21)"}">
+        <div class="card-art art-${art}" aria-hidden="true">
+          <span class="art-kicker">ARSEAR / INFINITE COLLECTION</span>
+          <span class="art-index">${artNumber}</span>
+          <div class="art-grid-lines"></div>
+          <div class="art-ring"></div>
+          <div class="art-sphere"></div>
+          <div class="art-object"><span>${escapeHTML(mark)}</span></div>
+          <span class="art-caption">${escapeHTML(artLabel)}</span>
+          <span class="art-star">✳</span>
+        </div>
         <div class="card-head">
           <div class="project-mark">${escapeHTML(mark)}</div>
           <span class="status-chip ${badgeClass}">${escapeHTML(badge)}</span>
@@ -208,8 +223,8 @@
     $("#section-title").innerHTML = (isVercel ? "Your projects " : "Your repositories ") + '<span class="heading-count">' + items.length + "</span>";
     $("#heading-count").textContent = items.length;
     $("#section-subtitle").textContent = isVercel ? "Your Vercel workspace, refreshed straight from the platform." : "Your repositories, read directly from your connected GitHub account.";
-    $("#hero-title").innerHTML = isVercel ? "Your work.<br><span>One universe.</span>" : "Every idea.<br><span>Every commit.</span>";
-    $("#hero-description").textContent = isVercel ? "Every build, every idea, every repository — gathered into one place." : "Your source code, experiments, and shipped projects in one living collection.";
+    $("#hero-title").innerHTML = isVercel ? "A universe of<br><span>things you made.</span>" : "Every idea.<br><span>In its own orbit.</span>";
+    $("#hero-description").textContent = isVercel ? "A living canvas for every website, experiment, and digital creation." : "Source code, experiments, and shipped projects — arranged as one collection.";
     $$(".nav-tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.view === view));
     $$(".view-toggle").forEach((button) => button.classList.toggle("active", button.dataset.layout === layout));
     $("#project-grid").classList.toggle("list-layout", layout === "list");
